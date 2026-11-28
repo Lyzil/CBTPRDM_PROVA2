@@ -1,0 +1,120 @@
+﻿<!--
+Nome: Kaik Persike Maiorquino
+Prontuário: CB3029689
+
+Nome: Luiz Gustavo Verissimo Monteiro
+Prontuário: CB3030326
+-->
+
+@page "/"
+
+<PageTitle>Início</PageTitle>
+
+<div class="container py-4">
+
+    <!-- Boas-vindas -->
+    <div class="p-5 mb-4 text-white rounded-3 shadow"
+         style="background: linear-gradient(135deg, #263b63, #4169a1);">
+
+        <div class="container-fluid py-2">
+            <span class="small fw-bold text-uppercase">
+                Biblioteca Digital
+            </span>
+
+            <h1 class="display-5 fw-bold mt-3">
+                Bem-vindo!
+            </h1>
+
+            <p class="col-md-8 fs-5">
+                Organize seus livros, mantenha seus registros
+                atualizados e tenha sua biblioteca sempre à mão.
+            </p>
+
+            <a href="/livros" class="btn btn-light btn-lg mt-2">
+                Acessar biblioteca
+            </a>
+        </div>
+    </div>
+
+    <!-- Funcionalidades -->
+    <div class="mb-4">
+
+        <h2 class="h4 fw-bold mb-3">
+            O que deseja fazer?
+        </h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <a href="/livros"
+                   class="card h-100 shadow-sm text-decoration-none text-dark border-0">
+                    <div class="card-body p-4">
+                        <div class="fs-1 mb-3">📚</div>
+                        <h3 class="h5 fw-bold">Meus livros</h3>
+                        <p class="text-muted">
+                            Visualize e gerencie todos os livros cadastrados.
+                        </p>
+                        <span class="text-primary fw-semibold">
+                            Acessar →
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/livro/novo"
+                   class="card h-100 shadow-sm text-decoration-none text-dark border-0">
+                    <div class="card-body p-4">
+                        <div class="fs-1 mb-3">➕</div>
+                        <h3 class="h5 fw-bold">Novo livro</h3>
+                        <p class="text-muted">
+                            Cadastre um novo livro na sua biblioteca.
+                        </p>
+                        <span class="text-primary fw-semibold">
+                            Cadastrar →
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="/localizacao"
+                   class="card h-100 shadow-sm text-decoration-none text-dark border-0">
+                    <div class="card-body p-4">
+                        <div class="fs-1 mb-3">📍</div>
+                        <h3 class="h5 fw-bold">Localização</h3>
+                        <p class="text-muted">
+                            Visualize sua localização atual no mapa.
+                        </p>
+                        <span class="text-primary fw-semibold">
+                            Visualizar →
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Informações -->
+    <div class="card border-0 shadow-sm bg-light mt-4">
+        <div class="card-body p-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="h5 fw-bold">Sobre o aplicativo</h3>
+                <p class="text-muted mb-0">
+                    Aplicativo desenvolvido para gerenciamento de livros,
+                    utilizando SQLite para armazenamento local dos dados.
+                </p>
+            </div>
+            <div class="fs-1 ms-3">🗄️</div>
+        </div>
+    </div>
+
+    <!-- Créditos -->
+    <div class="text-center mt-4">
+        <a href="/creditos" class="btn btn-outline-secondary">
+            Sobre o projeto e desenvolvedores
+        </a>
+    </div>
+
+</div>

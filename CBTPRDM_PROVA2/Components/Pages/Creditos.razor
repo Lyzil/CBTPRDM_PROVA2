@@ -1,0 +1,116 @@
+﻿<!--
+Nome: Kaik Persike Maiorquino
+Prontuário: CB3029689
+
+Nome: Luiz Gustavo Verissimo Monteiro
+Prontuário: CB3030326
+-->
+
+@page "/creditos"
+<PageTitle>Créditos</PageTitle>
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0 p-4">
+
+        <div class="text-center mb-4">
+            <div class="mb-2">
+                <i class="bi bi-journal-bookmark-fill text-primary"
+                   style="font-size: 55px;"></i>
+            </div>
+
+            <h2 class="fw-bold mt-2">Biblioteca de Livros</h2>
+            <p class="text-muted mb-0">Sistema de gerenciamento de livros</p>
+        </div>
+
+        <hr />
+
+        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-people-fill text-primary"></i>
+            Desenvolvedores
+        </h5>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <div class="card bg-light border-0 p-3 h-100">
+                    <h6 class="fw-bold mb-2">Kaik Persike Maiorquino</h6>
+                    <p class="text-muted mb-0">
+                        Prontuário: CB3029689
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card bg-light border-0 p-3 h-100">
+                    <h6 class="fw-bold mb-2">Luiz Gustavo Verissimo Monteiro</h6>
+                    <p class="text-muted mb-0">
+                        Prontuário: CB3030326
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        
+            <h5 class="fw-bold mb-3 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-tools text-primary"></i>
+                Tecnologias utilizadas
+            </h5>
+
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+
+            <span class="badge bg-primary px-3 py-2">C#</span>
+            <span class="badge bg-primary px-3 py-2">.NET MAUI</span>
+            <span class="badge bg-primary px-3 py-2">Blazor</span>
+            <span class="badge bg-primary px-3 py-2">SQLite</span>
+            <span class="badge bg-primary px-3 py-2">Bootstrap</span>
+
+        </div>
+
+        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-book-half text-primary"></i>
+            Sobre o projeto
+        </h5>
+
+        <p class="text-muted">
+            Este projeto foi desenvolvido com o objetivo de
+            aplicar conhecimentos de programação e desenvolvimento
+            de aplicações utilizando .NET MAUI, Blazor e SQLite.
+        </p>
+
+        <p class="text-muted">
+            O sistema permite cadastrar, consultar, editar e excluir
+            livros, armazenando suas informações em um banco de dados local.
+        </p>
+
+        <hr />
+
+        <div class="text-center mt-2">
+            <p class="fw-semibold mb-1">
+                <i class="bi bi-mortarboard-fill text-primary me-1"></i>
+                Projeto acadêmico
+            </p>
+
+            <p class="text-muted small mb-0">
+                Desenvolvido por Kaik e Luiz Gustavo
+            </p>
+        </div>
+        <div class="text-center mt-3">
+            <button class="btn btn-secondary" @onclick="Voltar">
+                <i class="bi bi-arrow-left me-1"></i>
+                Voltar
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+
+    private void Voltar()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

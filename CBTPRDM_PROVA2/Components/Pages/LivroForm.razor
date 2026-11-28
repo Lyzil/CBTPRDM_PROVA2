@@ -1,0 +1,126 @@
+﻿<!--
+Nome: Kaik Persike Maiorquino
+Prontuário: CB3029689
+
+Nome: Luiz Gustavo Verissimo Monteiro
+Prontuário: CB3030326
+-->
+
+@page "/livro/novo"
+@page "/livro/editar/{Id:int}"
+
+@inject ILivroService LivroService
+@inject NavigationManager Navigation
+
+<h3 class="mb-4">@(Id.HasValue ? "Editar Livro" : "Cadastrar Livro")</h3>
+
+<div class="card shadow-sm border-0 p-4">
+
+    @if (editContext == null)
+    {
+        <p class="text-muted">Carregando formulário...</p>
+    }
+    else
+    {
+        <EditForm EditContext="editContext" OnValidSubmit="Salvar">
+            <DataAnnotationsValidator />
+
+            @if (mostrarErros && editContext.GetValidationMessages().Any())
+            {
+                <div class="alert alert-danger">
+                    <ValidationSummary />
+                </div>
+            }
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nome do Livro</label>
+                <InputText class="form-control" @bind-Value="livro.Nome" />
+                <ValidationMessage For="@(() => livro.Nome)" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nome do Autor</label>
+                <InputText class="form-control" @bind-Value="livro.Autor" />
+                <ValidationMessage For="@(() => livro.Autor)" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">E-mail do Autor</label>
+                <InputText class="form-control" @bind-Value="livro.Email" />
+                <ValidationMessage For="@(() => livro.Email)" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">ISBN</label>
+                <InputText class="form-control" @bind-Value="livro.ISBN" />
+                <ValidationMessage For="@(() => livro.ISBN)" />
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Salvar
+                </button>
+
+                <button type="button" class="btn btn-secondary"
+                        @onclick="Voltar">
+                    Cancelar
+                </button>
+            </div>
+
+        </EditForm>
+    }
+
+</div>
+
+@code {
+    private EditContext? editContext;
+    private Livro livro = new();
+    private bool mostrarErros = false;
+
+    [Parameter]
+    public int? Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LivroService.InitializeAsync();
+
+        if (Id.HasValue)
+        {
+            var livroEncontrado = await LivroService.GetLivroById(Id.Value);
+
+            if (livroEncontrado == null)
+            {
+                Navigation.NavigateTo("/livros");
+                return;
+            }
+
+            livro = livroEncontrado;
+        }
+
+        editContext = new EditContext(livro);
+
+        editContext.OnValidationStateChanged += (sender, args) =>
+        {
+            mostrarErros = true;
+        };
+    }
+
+    private async Task Salvar()
+    {
+        if (Id.HasValue)
+        {
+            await LivroService.UpdateLivro(livro);
+        }
+        else
+        {
+            await LivroService.AddLivro(livro);
+        }
+
+        Navigation.NavigateTo("/livros");
+    }
+
+    private void Voltar()
+    {
+        Navigation.NavigateTo("/livros");
+    }
+}

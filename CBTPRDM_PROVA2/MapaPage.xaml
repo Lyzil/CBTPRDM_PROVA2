@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Nome: Kaik Persike Maiorquino
+Prontuário: CB3029689
+
+Nome: Luiz Gustavo Verissimo Monteiro
+Prontuário: CB3030326
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="CBTPRDM_PROVA2.MapaPage"
+             Title="Minha localização">
+
+    <Grid RowDefinitions="*,Auto"
+          Padding="10">
+
+        <maps:Map x:Name="Mapa"
+                  IsShowingUser="True" />
+
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="10"
+                             Spacing="5">
+
+            <Label Text="Sua localização"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <Label x:Name="CoordenadasLabel"
+                   Text="Aguardando localização..."
+                   FontSize="14" />
+
+            <Label x:Name="EnderecoLabel"
+                   Text="Endereço não identificado."
+                   FontSize="14" />
+
+            <Button Text="Atualizar localização"
+                    Clicked="AtualizarLocalizacao" 
+                    TextColor="White"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

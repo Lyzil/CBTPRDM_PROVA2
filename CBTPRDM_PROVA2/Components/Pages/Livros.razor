@@ -1,0 +1,191 @@
+﻿<!--
+Nome: Kaik Persike Maiorquino
+Prontuário: CB3029689
+
+Nome: Luiz Gustavo Verissimo Monteiro
+Prontuário: CB3030326
+-->
+
+@page "/livros"
+@inject ILivroService LivroService
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Biblioteca de Livros</h3>
+            <p class="text-muted mb-0">Gerenciamento de livros cadastrados</p>
+        </div>
+
+        <button class="btn btn-primary" @onclick="AddLivro">
+            + Adicionar Livro
+        </button>
+    </div>
+
+    @if (livros.Count == 0)
+    {
+        <div class="alert alert-light border text-center p-4">
+            <h5 class="text-muted">Nenhum livro cadastrado</h5>
+            <p class="mb-0">Clique em "Adicionar Livro" para começar.</p>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-3">Livro</th>
+                            <th>Autor</th>
+                            <th>E-mail</th>
+                            <th>ISBN</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var livro in livros)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-semibold">
+                                    @livro.Nome
+                                </td>
+
+                                <td>@livro.Autor</td>
+
+                                <td>@livro.Email</td>
+
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        @livro.ISBN
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-warning me-1"
+                                            @onclick="() => EditarLivro(livro.Id)">
+                                        Editar
+                                    </button>
+
+                                    <button class="btn btn-sm btn-outline-danger"
+                                            @onclick="() => ExcluirLivro(livro.Id)">
+                                        Excluir
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="card-footer bg-light text-muted">
+                Total de livros: <strong>@livros.Count</strong>
+            </div>
+        </div>
+    }
+
+</div>
+
+@if (mostrarConfirmacao && livroSelecionado != null)
+{
+    <div class="modal d-block"
+         tabindex="-1"
+         style="background-color: rgba(0,0,0,0.5);">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-dark">
+                        Confirmar exclusão
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            @onclick="CancelarExclusao">
+                    </button>
+                </div>
+
+                <div class="modal-body text-dark">
+                    <p>
+                        Deseja realmente excluir o livro
+                        <strong>@livroSelecionado.Nome</strong>?
+                    </p>
+
+                    <p class="text-muted mb-0">
+                        Essa ação não poderá ser desfeita.
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary"
+                            @onclick="CancelarExclusao">
+                        Cancelar
+                    </button>
+
+                    <button class="btn btn-danger"
+                            @onclick="ConfirmarExclusao">
+                        Excluir
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool mostrarConfirmacao = false;
+    private Livro? livroSelecionado;
+    private List<Livro> livros = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LivroService.InitializeAsync();
+        livros = await LivroService.GetLivros();
+    }
+
+    protected void AddLivro()
+    {
+        Navigation.NavigateTo("/livro/novo");
+    }
+
+    protected void EditarLivro(int id)
+    {
+        Navigation.NavigateTo($"/livro/editar/{id}");
+    }
+
+    protected void ExcluirLivro(int id)
+    {
+        livroSelecionado = livros.FirstOrDefault(l => l.Id == id);
+
+        if (livroSelecionado != null)
+        {
+            mostrarConfirmacao = true;
+        }
+    }
+
+    private async Task ConfirmarExclusao()
+    {
+        if (livroSelecionado != null)
+        {
+            await LivroService.DeleteLivro(livroSelecionado);
+
+            livros = await LivroService.GetLivros();
+        }
+
+        mostrarConfirmacao = false;
+        livroSelecionado = null;
+    }
+
+    private void CancelarExclusao()
+    {
+        mostrarConfirmacao = false;
+        livroSelecionado = null;
+    }
+}

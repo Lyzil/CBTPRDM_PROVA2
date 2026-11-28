@@ -1,0 +1,56 @@
+﻿<!--
+Nome: Kaik Persike Maiorquino
+Prontuário: CB3029689
+
+Nome: Luiz Gustavo Verissimo Monteiro
+Prontuário: CB3030326
+-->
+
+@page "/localizacao"
+
+@inject MapaNavigationService MapaNavigation
+
+<PageTitle>Minha localização</PageTitle>
+
+<div class="container py-4">
+
+    <h3 class="fw-bold mb-3">Minha localização</h3>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <div class="text-center mb-4">
+                <div class="display-1">📍</div>
+
+                <h5 class="fw-bold">
+                    Localização atual
+                </h5>
+
+                <p class="text-muted">
+                    Consulte sua posição geográfica e visualize
+                    sua localização no mapa.
+                </p>
+            </div>
+
+            <button class="btn btn-primary w-100"
+                    @onclick="AbrirMapa">
+                Abrir mapa
+            </button>
+
+            <div class="text-center mt-3">
+                <a href="/" class="text-decoration-none">
+                    Voltar para o início
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private async Task AbrirMapa()
+    {
+        await MapaNavigation.AbrirMapa();
+    }
+}
